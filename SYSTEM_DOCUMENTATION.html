@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostal Beach Management System - User Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1A1A1A;
+            background: #fff;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 3px solid #0E6BA8;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #0E6BA8;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #07C4A8;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .header .date {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        h2 {
+            color: #0E6BA8;
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #07C4A8;
+        }
+        
+        h3 {
+            color: #333;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .credentials-box {
+            background: linear-gradient(135deg, #0E6BA8 0%, #07C4A8 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .credentials-box h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .credential-item {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .credential-item .role {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .credential-item .details {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .credential-item .details p {
+            margin: 3px 0;
+        }
+        
+        .url-box {
+            background: #f8f9fa;
+            border: 2px solid #0E6BA8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .url-box .label {
+            font-weight: bold;
+            color: #0E6BA8;
+            margin-bottom: 10px;
+        }
+        
+        .url-box .url {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #07C4A8;
+            word-break: break-all;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #07C4A8;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #0E6BA8;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #333;
+            display: inline;
+        }
+        
+        .step-content {
+            margin-top: 10px;
+            padding-left: 38px;
+            font-size: 14px;
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 3px solid #07C4A8;
+        }
+        
+        .feature-card h4 {
+            color: #0E6BA8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-card p {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .important-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .important-note strong {
+            color: #856404;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background: #0E6BA8;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+            .credentials-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏖️ KOSTAL BEACH MANAGEMENT SYSTEM</h1>
+        <div class="subtitle">User Documentation & Access Guide</div>
+        <div class="date">Generated: December 20, 2024</div>
+    </div>
+
+    <!-- SECTION 1: SYSTEM ACCESS -->
+    <div class="section">
+        <h2>1. System Access URL</h2>
+        
+        <div class="url-box">
+            <div class="label">🌐 ONLINE SYSTEM URL</div>
+            <div class="url">http://kostalbeach.infinityfreeapp.com</div>
+        </div>
+        
+        <p><strong>Alternative Local Access:</strong> If running locally via Laragon:</p>
+        <div class="url-box">
+            <div class="label">💻 LOCAL DEVELOPMENT URL</div>
+            <div class="url">http://localhost:8000</div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: LOGIN CREDENTIALS -->
+    <div class="section">
+        <h2>2. Login Credentials</h2>
+        
+        <div class="credentials-box">
+            <h3>🔐 System User Accounts</h3>
+            
+            <div class="credential-item">
+                <div class="role">👤 ADMIN ACCOUNT (Full Access)</div>
+                <div class="details">
+                    <p><strong>Email:</strong> admin@kostal.com</p>
+                    <p><strong>Password:</strong> password</p>
+                </div>
+            </div>
+            
+            <div class="credential-item">
+                <div class="role">👤 STAFF ACCOUNT (Limited Access)</div>
+                <div class="details">
+                    <p><strong>Email:</strong> staff@kostal.com</p>
+                    <p><strong>Password:</strong> password</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="important-note">
+            <strong>⚠️ Important:</strong> For security purposes, it is recommended to change these default passwords after your first login. Admin users can create new accounts with custom credentials through the Settings module.
+        </div>
+    </div>
+
+    <!-- SECTION 3: STEP BY STEP LOGIN -->
+    <div class="section">
+        <h2>3. Step-by-Step Login Process</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Open Web Browser</span>
+            <div class="step-content">
+                Open your preferred web browser (Chrome, Firefox, Edge, or Safari).
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Enter System URL</span>
+            <div class="step-content">
+                Type the system URL in the address bar:<br>
+                <strong>http://kostalbeach.infinityfreeapp.com</strong>
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Access Login Page</span>
+            <div class="step-content">
+                Click on the "Log in" button located at the top right corner of the welcome page.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Enter Credentials</span>
+            <div class="step-content">
+                Enter your email and password from the credentials provided above, then click the "Log In" button.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Access Dashboard</span>
+            <div class="step-content">
+                Upon successful login, you will be redirected to your respective dashboard:
+                <ul>
+                    <li><strong>Admin users:</strong> Admin Dashboard with analytics and overview</li>
+                    <li><strong>Staff users:</strong> Staff Dashboard with quick actions and pending tasks</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: USER ROLES -->
+    <div class="section">
+        <h2>4. User Roles & Permissions</h2>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Admin</th>
+                        <th>Staff</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dashboard Access</td>
+                        <td>✅ Full Analytics</td>
+                        <td>✅ Basic View</td>
+                    </tr>
+                    <tr>
+                        <td>Reservations Management</td>
+                        <td>✅ Full CRUD</td>
+                        <td>✅ Full CRUD</td>
+                    </tr>
+                    <tr>
+                        <td>Rooms Management</td>
+                        <td>✅ Full Access</td>
+                        <td>✅ View Only</td>
+                    </tr>
+                    <tr>
+                        <td>Dining Orders</td>
+                        <td>✅ Full Access</td>
+                        <td>✅ Full Access</td>
+                    </tr>
+                    <tr>
+                        <td>Housekeeping/Maintenance</td>
+                        <td>✅ Full Access</td>
+                        <td>✅ Create/Update</td>
+                    </tr>
+                    <tr>
+                        <td>Financial Reports</td>
+                        <td>✅ Full Access</td>
+                        <td>❌ No Access</td>
+                    </tr>
+                    <tr>
+                        <td>Settings & User Management</td>
+                        <td>✅ Full Access</td>
+                        <td>❌ No Access</td>
+                    </tr>
+                    <tr>
+                        <td>Activity Logs</td>
+                        <td>✅ View All</td>
+                        <td>❌ No Access</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 5: SYSTEM MODULES -->
+    <div class="section">
+        <h2>5. System Modules Overview</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>📅 Reservations</h4>
+                <p>Create, manage, and track guest reservations. Includes check-in/check-out functionality and payment tracking.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🏠 Rooms</h4>
+                <p>Manage room inventory, types (Single, Double, Family, Kubo), status, and pricing configuration.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🍽️ Dining Orders</h4>
+                <p>Handle food orders with menu categories. Track order status from Pending to Delivered.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🧹 Housekeeping</h4>
+                <p>Create and manage maintenance requests with priority levels and staff assignment.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📊 Financial Reports</h4>
+                <p>View daily, weekly, monthly, and yearly financial reports with income/expense breakdown.</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚙️ Settings</h4>
+                <p>Manage users, room types, menu items, and view system activity logs.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: HOW TO CREATE A RESERVATION -->
+    <div class="section">
+        <h2>6. How to Create a Reservation</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Navigate to Reservations</span>
+            <div class="step-content">
+                Click on "Reservations" in the sidebar menu.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Click "New Reservation"</span>
+            <div class="step-content">
+                Click the "New Reservation" or "+" button to open the reservation form.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Enter Guest Information</span>
+            <div class="step-content">
+                Fill in guest details:
+                <ul>
+                    <li>Guest Name</li>
+                    <li>Phone Number (11-digit format: 09XXXXXXXXX)</li>
+                    <li>Email Address (optional)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Select Room Details</span>
+            <div class="step-content">
+                <ul>
+                    <li>Choose Room Type (Single, Double, Family, Kubo)</li>
+                    <li>Select an available Room</li>
+                    <li>Set Check-in and Check-out dates</li>
+                    <li>Enter number of guests and extra persons if any</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Payment Information</span>
+            <div class="step-content">
+                <ul>
+                    <li>System auto-calculates total based on nights and extra persons</li>
+                    <li>Enter down payment amount</li>
+                    <li>Select payment method (Cash or GCash)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">6</span>
+            <span class="step-title">Save Reservation</span>
+            <div class="step-content">
+                Click "Save" or "Create Reservation" to confirm the booking.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7: HOW TO CREATE A DINING ORDER -->
+    <div class="section">
+        <h2>7. How to Create a Dining Order</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Navigate to Dining Orders</span>
+            <div class="step-content">
+                Click on "Dining Orders" in the sidebar menu.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Create New Order</span>
+            <div class="step-content">
+                Click "New Order" button to open the order form.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Link to Reservation (Optional)</span>
+            <div class="step-content">
+                Select a guest reservation if the order is for an in-house guest, or create a walk-in order.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Select Menu Items</span>
+            <div class="step-content">
+                Browse menu categories and select items with quantities:
+                <ul>
+                    <li>Filipino Dishes</li>
+                    <li>Seafood</li>
+                    <li>Grilled Items</li>
+                    <li>Snacks & Drinks</li>
+                    <li>Group Meals & Buffet</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Submit Order</span>
+            <div class="step-content">
+                Review the order total and click "Submit Order" to send it to the kitchen.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 8: LOGOUT -->
+    <div class="section">
+        <h2>8. How to Logout</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Click Logout</span>
+            <div class="step-content">
+                Click the "Logout" button located at the bottom of the sidebar menu or in the user profile dropdown.
+            </div>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Confirm Logout</span>
+            <div class="step-content">
+                You will be redirected to the login page. Close the browser for added security.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 9: TROUBLESHOOTING -->
+    <div class="section">
+        <h2>9. Troubleshooting</h2>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cannot login</td>
+                        <td>Verify email and password. Check if your account is active. Contact admin if issues persist.</td>
+                    </tr>
+                    <tr>
+                        <td>Page not loading</td>
+                        <td>Check internet connection. Clear browser cache and cookies. Try a different browser.</td>
+                    </tr>
+                    <tr>
+                        <td>Features not accessible</td>
+                        <td>Check your user role permissions. Staff accounts have limited access to certain modules.</td>
+                    </tr>
+                    <tr>
+                        <td>Data not saving</td>
+                        <td>Ensure all required fields are filled correctly. Check for validation errors highlighted in red.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>Kostal Beach Management System</strong></p>
+        <p>Version 1.0 | Built with Laravel 12</p>
+        <p>For technical support, please contact the system administrator.</p>
+        <p>© 2024 Kostal Beach Resort. All rights reserved.</p>
+    </div>
+</body>
+</html>
